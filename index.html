@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân Tích Cảm Xúc AI</title>
+    <!-- Thêm font Outfit từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome cho Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- File CSS mới -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <div class="glass-card main-card">
+            <div class="header">
+                <div class="icon-container">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <h1>Phân Tích Cảm Xúc</h1>
+                <p class="subtitle">Trợ lý AI giúp bạn hiểu rõ cảm xúc trong văn bản</p>
+            </div>
+
+            <form action="/" method="POST">
+                <div class="input-group">
+                    <label for="text-input">Văn bản cần kiểm tra</label>
+                    <textarea name="text_content" id="text-input"
+                        placeholder="Ví dụ: Sản phẩm này rất tuyệt vời!">{{ ket_qua.text_cu }}</textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-magnifying-glass"></i> Phân tích ngay
+                    </button>
+                    <a href="/" class="btn btn-secondary" style="text-decoration: none;">
+                        <i class="fa-solid fa-rotate-right"></i> Làm mới
+                    </a>
+                </div>
+            </form>
+
+            <div class="divider"></div>
+
+            {% set container_class = '' %}
+            {% if ket_qua.label == 'Tích cực' %}
+            {% set container_class = 'positive show' %}
+            {% elif ket_qua.label == 'Tiêu cực' %}
+            {% set container_class = 'negative show' %}
+            {% elif ket_qua.label == 'Trung tính' %}
+            {% set container_class = 'show' %}
+            {% endif %}
+
+            <div id="result-area" class="result-container {{ container_class }}">
+                <h3><i class="fa-solid fa-chart-pie"></i> Kết quả phân tích</h3>
+
+                <div class="status-badge">
+                    <span id="status">{{ ket_qua.status }}</span>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        {% if ket_qua.label == 'Tiêu cực' %}
+                        <i class="fa-solid fa-face-frown icon-emotion"></i>
+                        {% elif ket_qua.label == 'Trung tính' %}
+                        <i class="fa-solid fa-face-meh icon-emotion"></i>
+                        {% else %}
+                        <i class="fa-solid fa-face-smile icon-emotion"></i>
+                        {% endif %}
+                        <div class="metric-info">
+                            <span class="metric-label">Nhãn cảm xúc</span>
+                            <span id="label" class="metric-value">{{ ket_qua.label }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid" style="margin-top: 15px;">
+                    <div class="metric-card">
+                        <i class="fa-solid fa-percent icon-score"></i>
+                        <div class="metric-info">
+                            <span class="metric-label">Độ tin cậy</span>
+                            <span id="score" class="metric-value">{{ ket_qua.score }}</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
